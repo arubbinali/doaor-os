@@ -60,33 +60,29 @@ void kernel_main(void) {
                     if (spot > 3 * 80) {
                         spot--;
                         screen[spot * 2] = ' ';
-                        move_cursor(spot);
                     }
                     
                     if (spot % 80 == 79) {
                         while (spot % 80 != 0 && screen[(spot - 1) * 2] == ' ') {
                             spot--;
-                            move_cursor(spot);
                         }
                     }
                 } 
 
                 else if (c == '\n') {
                     spot += 80 - spot % 80;
-                    move_cursor(spot);
                 } 
 
                 else if (c == '\t') {
                     spot += 4;
-                    move_cursor(spot);
                 } 
 
                 else {
                     screen[spot * 2] = keymap[key];
                     screen[spot * 2 + 1] = 0x0F;
                     spot++;
-                    move_cursor(spot);
                 }
+                move_cursor(spot);
             }
         }
     }
